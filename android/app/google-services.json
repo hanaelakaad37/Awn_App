@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "222186138575",
+    "project_id": "awn-app-4ca80",
+    "storage_bucket": "awn-app-4ca80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222186138575:android:b69c9f5447b2fe9227c0ba",
+        "android_client_info": {
+          "package_name": "com.awn.example.awn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnwB5v7-KRMOjxJXlM9SiMaMFm3ANjbuA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
