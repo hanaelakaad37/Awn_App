@@ -20,7 +20,8 @@ class LayoutView extends StatefulWidget {
   State<LayoutView> createState() => _LayoutViewState();
 }
 
-class _LayoutViewState extends State<LayoutView> {late final List<Widget> _pages = [
+class _LayoutViewState extends State<LayoutView> {
+  late final List<Widget> _pages = [
   const HomeView(),
   const CampaignScreen(),
 
@@ -62,9 +63,7 @@ class _LayoutViewState extends State<LayoutView> {late final List<Widget> _pages
 
   @override
   void dispose() {
-    // إيقاف التنقل المرتبط بالإشعارات
     FcmServices.instance.markNavigationNotReady();
-    // مسح أي إشعار قديم منتظر التنقل
     FcmServices.instance.clearPendingNotification();
     super.dispose();
   }
@@ -154,6 +153,8 @@ class _LayoutViewState extends State<LayoutView> {late final List<Widget> _pages
             icon: const Icon(LucideIcons.userRound),
             label: AppText.account,
           ),
+
+
         ],
       ),
     );

@@ -19,7 +19,6 @@ class ResponseItemDonationModel extends ItemDonationEntity {
     required super.createdAt,
   });
 
-  // تحويل القيمة إلى int بأمان
   static int? _parseInt(dynamic value) {
     if (value == null) return null;
     if (value is int) return value;

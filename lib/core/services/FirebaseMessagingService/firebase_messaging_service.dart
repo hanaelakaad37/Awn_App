@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 import 'package:awn/core/auth_handler/auth_handler_interface.dart';
@@ -31,7 +30,7 @@ AndroidNotificationChannel(
 const String notificationIcon = 'ic_stat_awn';
 
 // Background Handler
-
+/// top level function when it close in background
 @pragma('vm:entry-point')
 Future<void> firebaseBackgroundMessageHandler(
     RemoteMessage message,
@@ -149,7 +148,7 @@ class FcmServices {
 
     if (localLaunchDetails?.didNotificationLaunchApp ?? false) {
       final payload =
-          localLaunchDetails?.notificationResponse?.payload;
+         localLaunchDetails?.notificationResponse?.payload;
 
       _handleLocalNotificationTap(payload);
     }

@@ -146,8 +146,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     CustomTextInput(
                       validator: Validation.validatePassword,
-                      prefixIcon: Icon(LucideIcons.lock),
-
+                      prefixIcon: const Icon(LucideIcons.lock),
+                      obscureText: _isPasswordObscured,
                       hintText: AppText.enterPassword,
                       controller: _passwordController,
                       suffixIcon: IconButton(
@@ -176,20 +176,21 @@ class _SignupScreenState extends State<SignupScreen> {
                           password: _passwordController.text,
                         );
                       },
-                      prefixIcon: Icon(LucideIcons.lock),
-
+                      prefixIcon: const Icon(LucideIcons.lock),
+                      obscureText: _isConfirmPasswordObscured,
                       hintText: AppText.enterConfirmPassword,
                       controller: _confirmPasswordController,
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _isPasswordObscured
+                          _isConfirmPasswordObscured
                               ? Icons.visibility_off_rounded
                               : Icons.visibility_rounded,
                           color: AppColors.textSecondary,
                         ),
                         onPressed: () {
                           setState(() {
-                            _isConfirmPasswordObscured = !_isConfirmPasswordObscured;
+                            _isConfirmPasswordObscured =
+                                !_isConfirmPasswordObscured;
                           });
                         },
                       ),

@@ -129,8 +129,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     ),
                     CustomTextInput(
                       validator: Validation.validatePassword,
+                      obscureText: _isPasswordObscured,
                       hintText: AppText.enterPassword,
-                      controller:_passwordController,
+                      controller: _passwordController,
                       suffixIcon: IconButton(
                         icon: Icon(
                           _isPasswordObscured
@@ -146,7 +147,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       ),
                     ),
 
-                    Text(AppText.confirmPassword,style: theme.titleSmall?.copyWith(color: AppColors.white)),
+                    Text(
+                      AppText.confirmPassword,
+                      style: theme.titleSmall?.copyWith(color: AppColors.white),
+                    ),
                     CustomTextInput(
                       validator: (value) {
                         return Validation.validateConfirmPassword(
@@ -154,18 +158,20 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           password: _passwordController.text,
                         );
                       },
+                      obscureText: _isConfirmPasswordObscured,
                       hintText: AppText.enterConfirmPassword,
-                      controller:_confirmPasswordController ,
+                      controller: _confirmPasswordController,
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _isPasswordObscured
+                          _isConfirmPasswordObscured
                               ? Icons.visibility_off_rounded
                               : Icons.visibility_rounded,
                           color: AppColors.textSecondary,
                         ),
                         onPressed: () {
                           setState(() {
-                            _isConfirmPasswordObscured = !_isConfirmPasswordObscured;
+                            _isConfirmPasswordObscured =
+                                !_isConfirmPasswordObscured;
                           });
                         },
                       ),

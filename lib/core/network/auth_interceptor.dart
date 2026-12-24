@@ -31,7 +31,6 @@ class AuthInterceptor extends Interceptor {
   }
 
   Future<bool> _refreshToken() async {
-    // لو فيه طلب تاني بدأ Refresh بالفعل، نستنى نتيجته
     if (_refreshFuture != null) {
       return await _refreshFuture!;
     }
@@ -49,12 +48,10 @@ class AuthInterceptor extends Interceptor {
   void onError(DioException error, ErrorInterceptorHandler handler) async {
     final requestOptions = error.requestOptions;
 
-    // نتعامل فقط مع 401
     if (error.response?.statusCode != 401) {
       return handler.next(error);
     }
 
-    // ممنوع نكرر محاولة Refresh لنفس الطلب
     if (requestOptions.extra['retried'] == true) {
       return handler.next(error);
     }
@@ -72,13 +69,10 @@ class AuthInterceptor extends Interceptor {
         return handler.next(error);
       }
 
-      // تحديث Authorization Header
       requestOptions.headers['Authorization'] = 'Bearer $newToken';
 
-      // منع تكرار Refresh لو الطلب المعاد رجع 401
       requestOptions.extra['retried'] = true;
 
-      // إعادة إرسال نفس الطلب
       final response = await _dio.fetch(requestOptions);
 
       return handler.resolve(response);

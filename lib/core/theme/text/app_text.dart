@@ -7,7 +7,7 @@ abstract class AppText {
 
   // Login Screen
   static const String welcomeBack = "مرحباً بعودتك";
-  static const String loginTitle = "سجّل دخولك";
+  static const String loginTitle = "سجل دخول";
   static const String loginSubtitle = "واصل عطائك وتابع أثر مساهماتك.";
 
   // Form Fields
